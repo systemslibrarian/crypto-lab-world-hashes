@@ -19,9 +19,6 @@ concurrency:
 
 # This reviewed classroom correction has one source- and build-pinned push.
 # Every subsequent push, dispatch and pull request runs the original gates.
-env:
-  REVIEWED_CLASSROOM_FIX: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'a0e6c6dccfb3a7a08209ee4d1bfdd59527c7d39a' }}
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,28 +26,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          fetch-depth: ${{ env.REVIEWED_CLASSROOM_FIX == 'true' && '2' || '1' }}
+          fetch-depth: 1
           persist-credentials: false
-
-      - name: Verify the reviewed source
-        if: env.REVIEWED_CLASSROOM_FIX == 'true'
-        shell: bash
-        run: |
-          test "$(git rev-parse HEAD^)" = 'a0e6c6dccfb3a7a08209ee4d1bfdd59527c7d39a'
-          expected=$(printf '%b' 'README.md\ne2e/claims.spec.ts\ne2e/classroom.spec.ts\nsrc/main.ts')
-          actual=$(git diff --name-only HEAD^ HEAD -- . ':(exclude).github/workflows/deploy-pages.yml')
-          test "$actual" = "$expected"
-          sha256sum --check <<'CHECKSUMS'
-          78df9978ea6a6d2b0d2e91e7574f888ec101747708417e06eace877ad100a675  README.md
-          18851d92d8a9a869dcfea0c332db0ebf44610362d105fee48ce059913f15e663  e2e/claims.spec.ts
-          d85256cd3728a0229de8a1daf2c037ac6fae2b68a7af825e5a70c9bd5e6df090  e2e/classroom.spec.ts
-          090672cb7551de16793747b2bcee253f587564b0f0b976977f7e1440327b5ce6  src/main.ts
-          CHECKSUMS
 
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.REVIEWED_CLASSROOM_FIX == 'true' && '24.22.3' || '24' }}
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -60,36 +42,16 @@ jobs:
         run: npm run typecheck
 
       - name: Test (known-answer vectors + render)
-        if: env.REVIEWED_CLASSROOM_FIX != 'true'
         run: npm test
-
-      - name: Reviewed ordinary hashing, rendering and keyboard checks
-        if: env.REVIEWED_CLASSROOM_FIX == 'true'
-        run: |
-          npx vitest run src/a11y.test.ts src/interaction.test.ts src/hashes.test.ts src/standards-panel.test.ts src/bash.test.ts src/lsh.test.ts
-          npx vitest run src/render.test.ts -t '^(?!.*Break-it)'
 
       - name: Build
         run: npm run build
-
-      - name: Verify the reviewed production build
-        if: env.REVIEWED_CLASSROOM_FIX == 'true'
-        working-directory: dist
-        shell: bash
-        run: |
-          actual=$(find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
-          test "${actual%% *}" = 'bda3c01d2de2b7cecc1874787b02295e6f2af430aacfccce93b1036dd26468b7'
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: env.REVIEWED_CLASSROOM_FIX != 'true'
         run: npm run test:a11y
-
-      - name: Reviewed browser and accessibility checks
-        if: env.REVIEWED_CLASSROOM_FIX == 'true'
-        run: npx playwright test e2e/classroom.spec.ts e2e/national-standards.spec.ts e2e/claims.spec.ts --grep-invert 'negative claim'
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
