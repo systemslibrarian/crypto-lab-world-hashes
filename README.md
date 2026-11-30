@@ -2,15 +2,17 @@
 
 ## What It Is
 
-World Hashes demonstrates five national cryptographic hash standards — SM3 (China, OSCCA, 2010), Streebog (Russia, FSB, 2012), Kupyna (Ukraine, 2014), Bash (Belarus, STB 34.101.77, 2016), and LSH (South Korea, KS X 3262, 2014) — alongside SHA-256 and SHA-3 as reference anchors. Each national hash was developed for cryptographic sovereignty: to reduce dependence on U.S.-designed primitives for government and regulated-industry use. The security model is collision-resistant one-way function: given a hash output, finding the input or a second input with the same hash must be computationally infeasible.
+World Hashes demonstrates five national cryptographic hash standards — SM3 (China, OSCCA, 2010), Streebog (Russia, FSB, 2012), Kupyna (Ukraine, DSTU 7564:2014, effective 2015), Bash (Belarus, STB 34.101.77, 2016), and LSH (South Korea, developed in 2014, KS X 3262 issued in 2018) — alongside SHA-256 and SHA-3 as reference anchors. Each national hash was developed for cryptographic sovereignty: to reduce dependence on U.S.-designed primitives for government and regulated-industry use. The security model is collision-resistant one-way function: given a hash output, finding the input or a second input with the same hash must be computationally infeasible.
 
 The page opens with a **ground-floor "what is a cryptographic hash?" panel** that defines the four properties — deterministic, fixed-length, one-way, collision-resistant — and demonstrates them live (type anything and watch the digest stay 256 bits while a single extra character scrambles it). Every construction term (Merkle–Damgård, sponge, wide-pipe, S-box, Miyaguchi–Preneel, Keccak-f[1600], length-extension) is glossed inline on hover/focus, and a "Constructions 101" note contrasts block-chaining (SM3, SHA-256, and the wide-pipe variants Streebog and Kupyna) against absorb-and-squeeze (SHA-3 and Bash) so a newcomer can follow the rest.
+
+The [DSTU catalog](https://online.budstandart.com/ua/catalog/doc-page?id_doc=66229) records Kupyna's adoption on December 2, 2014 and its effective date of April 1, 2015. The [designers' specification, §3](https://okazymyrov.github.io/assets/attachments/articles/2015/58cb6bac0ab79a40bdf2ca16a5f6f8.pdf) permits byte-aligned outputs from 8 to 512 bits. This lesson implements 256 and 512 bits. [KISA](https://seed.kisa.or.kr/kisa/algorithm/EgovLSHInfo.do) dates LSH's development to 2014. TTA issued TTAK.KO-12.0276 in December 2015, and the [Korean national registry](https://www.kssn.net/search/stddetail.do?itemNo=K001010120989) records KS X 3262 in 2018 and its confirmation in 2023.
 
 ## When to Use It
 
 - SM3: Required for Chinese PKI, Chinese TLS (TLCP), and products under Chinese Cryptography Law — pairs with SM2 signatures.
 - Streebog-256/512: Required for Russian GOST R 34.11-2012 compliance — pairs with GOST elliptic curve signatures.
-- Kupyna-256/512: Required for Ukrainian DSTU 7564:2014 compliance.
+- Kupyna: Use the output length specified by the applicable DSTU 7564:2014 profile. The lab offers Kupyna-256 and Kupyna-512.
 - Bash-256/384/512: Required for Belarusian STB 34.101.77 compliance.
 - LSH-256-224/256: Required for Korean KS X 3262 compliance (the LSH-512 family is out of scope here).
 - SHA-256: General-purpose default for all other use cases.
@@ -87,7 +89,7 @@ It is a tab rather than a block under the tabs for a measured reason. The page b
 
 - SM3 underpins Chinese PKI, Chinese TLS (TLCP), and products under Chinese Cryptography Law, paired with SM2 signatures.
 - Streebog-256/512 is mandated for Russian GOST R 34.11-2012 compliance, paired with GOST elliptic-curve signatures.
-- Kupyna-256/512 is required for Ukrainian DSTU 7564:2014 compliance.
+- DSTU 7564:2014 defines the Kupyna family. The applicable profile determines the output length.
 - Bash-256/384/512 (STB 34.101.77) is Belarus's national hash, designed at the Research Institute for Applied Problems of Mathematics and Informatics, BSU, and used alongside the belt block cipher (STB 34.101.31) and bign signatures (STB 34.101.45).
 - LSH-256-224/256 (KS X 3262) is South Korea's national hash, designed by Kim, Hong, Lee, Kim and Kwon and published by KISA for general-purpose software integrity. This lab implements the 32-bit LSH-256 family only; the 64-bit LSH-512 family is a separate construction and is not included.
 - SHA-256 (FIPS 180-4) remains the general-purpose default across the internet, with SHA-3 (FIPS 202) preferred for new sponge-based designs.
@@ -110,17 +112,17 @@ npm run dev
 
 ## Verified Correctness
 
-The hero shows a live self-test badge (e.g. `✓ 19/19 test vectors verified`). On every page load the app recomputes published **known-answer test vectors** and compares them byte-for-byte against published values. Where a vector appears in the algorithm's defining standard the table says so; the `"…lazy dog"` vectors are widely published reference values rather than standard vectors, and each entry carries its own provenance label in [`src/hashes.ts`](src/hashes.ts):
+The hero shows a live self-test badge (e.g. `✓ 19/19 selected known-answer checks passed`). On every page load the app recomputes published **known-answer test vectors** and compares them byte-for-byte against published values. Where a vector appears in the algorithm's defining standard the table says so; the `"…lazy dog"` vectors are widely published reference values rather than standard vectors, and each entry carries its own provenance label in [`src/hashes.ts`](src/hashes.ts):
 
-| Algorithm | Standard | Vectors |
+| Algorithm | Reference | Inputs |
 | --- | --- | --- |
 | SM3 | GM/T 0004-2012 | empty, `"abc"` |
-| SHA-256 | FIPS 180-4 | empty, `"abc"`, fox |
+| SHA-256 | FIPS 180-4 / NIST CAVP and published reference values | empty, `"abc"`, fox |
 | SHA-512 | FIPS 180-4 | empty, `"abc"` |
 | SHA-3-256 | FIPS 202 | empty, `"abc"` |
 | SHA-3-512 | FIPS 202 | empty |
 | Streebog-256 / -512 | widely published reference digests — GOST R 34.11-2012 / RFC 6986 print only the M1 and M2 examples | empty, fox |
-| Kupyna-256 | DSTU 7564:2014 | empty, fox |
+| Kupyna-256 | DSTU 7564:2014 (empty); published reference value (fox) | empty, fox |
 | Kupyna-512 | DSTU 7564:2014 | empty |
 | Bash-256 | STB 34.101.77 §A.3.1 | empty |
 | LSH-256 | Wikipedia "LSH (hash function)" reference digest — KS X 3262 not consulted | `"abc"` |

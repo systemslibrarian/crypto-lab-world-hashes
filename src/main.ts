@@ -337,9 +337,9 @@ function verificationBadge(): string {
   const cls = ok ? 'badge badge-verified' : 'badge badge-failed';
   const icon = ok ? '✓' : '✕';
   const text = ok
-    ? `${selfTest.passed}/${selfTest.total} test vectors verified`
-    : `${selfTest.failed}/${selfTest.total} vectors FAILED`;
-  return `<span class="${cls}" title="Live known-answer self-test against the algorithms' defining standards">${icon} ${text}</span>`;
+    ? `${selfTest.passed}/${selfTest.total} selected known-answer checks passed`
+    : `${selfTest.failed}/${selfTest.total} selected known-answer checks FAILED`;
+  return `<span class="${cls}">${icon} ${text}</span>`;
 }
 
 /** Full known-answer table: input → authoritative source → live pass/fail. */
@@ -375,8 +375,8 @@ function verificationPanel(): string {
       <h3>Known-answer verification</h3>
       <p class="small muted">
         Every digest in this lab is produced by the same module checked here. On load, the page recomputes
-        ${selfTest.total} published test vectors and compares them byte-for-byte against the values in each
-        algorithm's defining standard — <strong>${selfTest.passed}/${selfTest.total} passing</strong>.
+        ${selfTest.total} selected known-answer checks — <strong>${selfTest.passed}/${selfTest.total} passing</strong>.
+        The Source column distinguishes examples from standards and other published reference values.
       </p>
       <!-- role + tabindex, not just overflow-x. Below 860px .comparison-table
            takes min-width:700px, so this wrapper scrolls and holds nothing
@@ -490,7 +490,7 @@ function renderIntroExhibit(): string {
 
       <div class="intro-live">
         <label for="intro-input">Type a message to compare its SHA-256 digest before and after an edit</label>
-        <textarea id="intro-input" rows="2" aria-describedby="intro-live-note">${escapeHtml(state.intro.input)}</textarea>
+        <textarea id="intro-input" rows="2" aria-describedby="intro-live-note"></textarea>
         <p id="intro-live-note" class="live-note"><span class="live-dot" aria-hidden="true"></span>Hashed live with SHA-256 in your browser.</p>
         <div class="card" role="status" aria-live="polite">
           <div class="result-header"><strong>SHA-256 digest</strong>
@@ -696,7 +696,7 @@ function widePipeDiagram(): string {
  * detected input error come with a suggestion for correcting it, and a
  * suggestion the reader cannot act on is not one.
  */
-function exhibitControls(prefix: string, mode: InputMode, input: string): string {
+function exhibitControls(prefix: string, mode: InputMode): string {
   return `
         <label for="${prefix}-mode">Input mode</label>
         <select id="${prefix}-mode">
@@ -704,7 +704,7 @@ function exhibitControls(prefix: string, mode: InputMode, input: string): string
           <option value="hex" ${mode === 'hex' ? 'selected' : ''}>Hex</option>
         </select>
         <label for="${prefix}-input">Input</label>
-        <textarea id="${prefix}-input">${escapeHtml(input)}</textarea>`;
+        <textarea id="${prefix}-input"></textarea>`;
 }
 
 /**
@@ -716,16 +716,15 @@ function exhibitParseError(
   heading: string,
   prefix: string,
   mode: InputMode,
-  input: string,
   message: string
 ): string {
-  return `<div class="panel"><h2>${heading}</h2>${exhibitControls(prefix, mode, input)}<p class="callout warn">${message}</p></div>`;
+  return `<div class="panel"><h2>${heading}</h2>${exhibitControls(prefix, mode)}<p class="callout warn">${message}</p></div>`;
 }
 
 function renderSm3Exhibit(): string {
   const parsed = parseInput(state.sm3.input, state.sm3.mode);
   if (!parsed.ok) {
-    return exhibitParseError('Exhibit 1 — SM3 (China)', 'sm3', state.sm3.mode, state.sm3.input, parsed.error);
+    return exhibitParseError('Exhibit 1 — SM3 (China)', 'sm3', state.sm3.mode, parsed.error);
   }
 
   const original = parsed.bytes;
@@ -744,7 +743,7 @@ function renderSm3Exhibit(): string {
   }
   const mutatedParsed = parseInput(mutatedInput, state.sm3.mode);
   if (!mutatedParsed.ok) {
-    return exhibitParseError('Exhibit 1 — SM3 (China)', 'sm3', state.sm3.mode, state.sm3.input, mutatedParsed.error);
+    return exhibitParseError('Exhibit 1 — SM3 (China)', 'sm3', state.sm3.mode, mutatedParsed.error);
   }
 
   const sm3Digest = sm3DigestHex(original);
@@ -786,7 +785,7 @@ function renderSm3Exhibit(): string {
           <option value="hex" ${state.sm3.mode === 'hex' ? 'selected' : ''}>Hex</option>
         </select>
         <label for="sm3-input">Input</label>
-        <textarea id="sm3-input">${escapeHtml(state.sm3.input)}</textarea>
+        <textarea id="sm3-input"></textarea>
         ${byteCount(original)}
         <p class="live-note"><span class="live-dot" aria-hidden="true"></span>Digests recompute live as you type — both algorithms hash the same bytes.</p>
         <div id="sm3-result">${hashRow('SM3 (256-bit)', sm3Digest, 'sm3')}</div>
@@ -829,7 +828,7 @@ function renderSm3Exhibit(): string {
 function renderStreebogExhibit(): string {
   const parsed = parseInput(state.streebog.input, state.streebog.mode);
   if (!parsed.ok) {
-    return exhibitParseError('Exhibit 2 — Streebog (Russia)', 'streebog', state.streebog.mode, state.streebog.input, parsed.error);
+    return exhibitParseError('Exhibit 2 — Streebog (Russia)', 'streebog', state.streebog.mode, parsed.error);
   }
 
   const currentSize = state.streebog.size;
@@ -838,7 +837,7 @@ function renderStreebogExhibit(): string {
   const changedInput = mutateInput(state.streebog.input, state.streebog.mode);
   const changedParsed = parseInput(changedInput, state.streebog.mode);
   if (!changedParsed.ok) {
-    return exhibitParseError('Exhibit 2 — Streebog (Russia)', 'streebog', state.streebog.mode, state.streebog.input, changedParsed.error);
+    return exhibitParseError('Exhibit 2 — Streebog (Russia)', 'streebog', state.streebog.mode, changedParsed.error);
   }
 
   const streebogChanged = streebogHex(changedParsed.bytes, currentSize);
@@ -860,7 +859,7 @@ function renderStreebogExhibit(): string {
           <option value="hex" ${state.streebog.mode === 'hex' ? 'selected' : ''}>Hex</option>
         </select>
         <label for="streebog-input">Input</label>
-        <textarea id="streebog-input">${escapeHtml(state.streebog.input)}</textarea>
+        <textarea id="streebog-input"></textarea>
         <label for="streebog-size">Output size</label>
         <select id="streebog-size">
           <option value="256" ${currentSize === 256 ? 'selected' : ''}>256-bit</option>
@@ -901,7 +900,7 @@ function renderStreebogExhibit(): string {
 function renderKupynaExhibit(): string {
   const parsed = parseInput(state.kupyna.input, state.kupyna.mode);
   if (!parsed.ok) {
-    return exhibitParseError('Exhibit 3 — Kupyna (Ukraine)', 'kupyna', state.kupyna.mode, state.kupyna.input, parsed.error);
+    return exhibitParseError('Exhibit 3 — Kupyna (Ukraine)', 'kupyna', state.kupyna.mode, parsed.error);
   }
 
   const currentSize = state.kupyna.size;
@@ -911,7 +910,7 @@ function renderKupynaExhibit(): string {
   const changedInput = mutateInput(state.kupyna.input, state.kupyna.mode);
   const changedParsed = parseInput(changedInput, state.kupyna.mode);
   if (!changedParsed.ok) {
-    return exhibitParseError('Exhibit 3 — Kupyna (Ukraine)', 'kupyna', state.kupyna.mode, state.kupyna.input, changedParsed.error);
+    return exhibitParseError('Exhibit 3 — Kupyna (Ukraine)', 'kupyna', state.kupyna.mode, changedParsed.error);
   }
   const kupynaChanged = kupynaHex(changedParsed.bytes, currentSize);
   const sha3Changed = currentSize === 256 ? sha3_256Hex(changedParsed.bytes) : sha3_512Hex(changedParsed.bytes);
@@ -921,10 +920,12 @@ function renderKupynaExhibit(): string {
       <div class="panel">
         <h2>Exhibit 3 — Kupyna (Ukraine)</h2>
         <p class="muted small">
-          <strong>DSTU 7564:2014</strong> defines Kupyna as Ukraine's national hash standard with 256-bit and 512-bit variants.
+          <strong>DSTU 7564:2014</strong> defines Kupyna, Ukraine's national hash standard, with byte-aligned
+          output lengths from 8 to 512 bits. This lab demonstrates the 256-bit and 512-bit variants.
+          See the <a href="https://okazymyrov.github.io/assets/attachments/articles/2015/58cb6bac0ab79a40bdf2ca16a5f6f8.pdf">designers’ specification, §3</a>.
           It is a ${gloss('wide-pipe')} ${gloss('Merkle-Damgard', 'Merkle–Damgård')} design in the style of the SHA-3 finalist
           Grøstl: blocks <em>are</em> chained, but through a compression function built from two permutations
-          (T<sup>⊕</sup> and T<sup>+</sup>, borrowed from the Kalyna block cipher) over a state twice the digest width,
+          (T<sup>⊕</sup> and T<sup>+</sup>, borrowed from the Kalyna block cipher) over a 512-bit state for outputs up to 256 bits and a 1024-bit state for longer outputs,
           with a final output transformation that truncates it. It is not a ${gloss('sponge')} — the resistance to
           length-extension comes from the wide state and the output transformation, not from absorb-and-squeeze.
         </p>
@@ -934,7 +935,7 @@ function renderKupynaExhibit(): string {
           <option value="hex" ${state.kupyna.mode === 'hex' ? 'selected' : ''}>Hex</option>
         </select>
         <label for="kupyna-input">Input</label>
-        <textarea id="kupyna-input">${escapeHtml(state.kupyna.input)}</textarea>
+        <textarea id="kupyna-input"></textarea>
         <label for="kupyna-size">Output size</label>
         <select id="kupyna-size">
           <option value="256" ${currentSize === 256 ? 'selected' : ''}>256-bit</option>
@@ -947,7 +948,7 @@ function renderKupynaExhibit(): string {
       </div>
       <div class="panel">
         <h3>How Kupyna actually works — wide-pipe chaining, not a sponge</h3>
-        <p class="small muted">Kupyna does chain blocks, like SM3 and SHA-256 — but over a state twice the digest width, and it never hands that state out directly. A final output transformation truncates it:</p>
+        <p class="small muted">Kupyna does chain blocks, like SM3 and SHA-256 — but over a 512-bit state for outputs up to 256 bits and a 1024-bit state for longer outputs, and it never hands that state out directly. A final output transformation truncates it:</p>
         ${widePipeDiagram()}
         <ul class="small">
           <li>Kupyna is a ${gloss('wide-pipe')} ${gloss('Merkle-Damgard', 'Merkle–Damgård')} hash, structurally close to the SHA-3 finalist Grøstl — <strong>not</strong> a ${gloss('sponge')}. SHA-3 and Bash are the sponges in this comparison; Kupyna is the wide-pipe alternative.</li>
@@ -958,8 +959,8 @@ function renderKupynaExhibit(): string {
           <li>Kupyna targets efficient hardware and 64-bit software without large lookup tables.</li>
         </ul>
         <div class="callout">
-          <strong>Geopolitical context:</strong> DSTU 7564:2014 was standardized in the same year Russia annexed Crimea.
-          Ukraine's migration away from Russian GOST profiles is a concrete example of cryptographic sovereignty.
+          The <a href="https://online.budstandart.com/ua/catalog/doc-page?id_doc=66229">national catalog</a>
+          records adoption on December 2, 2014 and an effective date of April 1, 2015 for DSTU 7564:2014.
         </div>
         <div class="callout good" style="margin-top: 0.8rem;">
           <strong>Why this matters:</strong> Kupyna is both a technical primitive and a policy statement about standards independence.
@@ -1315,7 +1316,7 @@ function renderBreakItExhibit(): string {
 function renderAnchorsExhibit(): string {
   const parsed = parseInput(state.anchors.input, state.anchors.mode);
   if (!parsed.ok) {
-    return exhibitParseError('Exhibit 4 — SHA-256 and SHA-3 Anchors', 'anchors', state.anchors.mode, state.anchors.input, parsed.error);
+    return exhibitParseError('Exhibit 4 — SHA-256 and SHA-3 Anchors', 'anchors', state.anchors.mode, parsed.error);
   }
 
   const digests = {
@@ -1331,7 +1332,7 @@ function renderAnchorsExhibit(): string {
   const changedInput = mutateInput(state.anchors.input, state.anchors.mode);
   const changedParsed = parseInput(changedInput, state.anchors.mode);
   if (!changedParsed.ok) {
-    return exhibitParseError('Exhibit 4 — SHA-256 and SHA-3 Anchors', 'anchors', state.anchors.mode, state.anchors.input, changedParsed.error);
+    return exhibitParseError('Exhibit 4 — SHA-256 and SHA-3 Anchors', 'anchors', state.anchors.mode, changedParsed.error);
   }
 
   const changedDigests = {
@@ -1367,7 +1368,7 @@ function renderAnchorsExhibit(): string {
           <option value="hex" ${state.anchors.mode === 'hex' ? 'selected' : ''}>Hex</option>
         </select>
         <label for="anchors-input">Input</label>
-        <textarea id="anchors-input">${escapeHtml(state.anchors.input)}</textarea>
+        <textarea id="anchors-input"></textarea>
         ${byteCount(parsed.bytes)}
         <p class="live-note"><span class="live-dot" aria-hidden="true"></span>One input, seven real digests, recomputed live: SHA-256, SHA-3-256, SM3, Streebog-256, Kupyna-256, Bash-256, LSH-256.</p>
       </div>
@@ -1429,8 +1430,8 @@ function renderDecisionExhibit(): string {
           </thead>
           <tbody>
             <tr><th scope="row">Country</th><td>China</td><td>Russia</td><td>Ukraine</td><td>Belarus</td><td>South Korea</td><td>USA (NIST)</td><td>USA (NIST)</td></tr>
-            <tr><th scope="row">Year</th><td>2010</td><td>2012</td><td>2014</td><td>2016</td><td>2014</td><td>2001</td><td>2015</td></tr>
-            <tr><th scope="row">Output sizes</th><td>256-bit</td><td>256 / 512-bit</td><td>256 / 512-bit</td><td>256 / 384 / 512-bit</td><td>224 / 256-bit <span class="small muted">(LSH-512 family not in this lab)</span></td><td>256-bit</td><td>224/256/384/512</td></tr>
+            <tr><th scope="row">Dates</th><td>2010</td><td>2012</td><td>2014 edition; effective 2015</td><td>2016</td><td>Developed 2014; <a href="https://www.kssn.net/search/stddetail.do?itemNo=K001010120989">KS issued 2018</a>, confirmed 2023</td><td>2001</td><td>2015</td></tr>
+            <tr><th scope="row">Output sizes</th><td>256-bit</td><td>256 / 512-bit</td><td>8 to 512 bits in 8-bit steps <span class="small muted">(256 and 512 in this lab)</span></td><td>256 / 384 / 512-bit</td><td>224 / 256-bit <span class="small muted">(LSH-512 family not in this lab)</span></td><td>256-bit</td><td>224/256/384/512</td></tr>
             <tr><th scope="row">Construction</th><td>Merkle-Damgard</td><td>Wide-pipe MD</td><td>Wide-pipe MD (Grostl-like)</td><td>Sponge (1536-bit state)</td><td>Wide-pipe (512-bit CV, XOR-fold)</td><td>Merkle-Damgard</td><td>Sponge</td></tr>
             <tr><th scope="row">ISO standardized</th><td>Yes</td><td>Yes</td><td>No (DSTU)</td><td>No (STB)</td><td>No (KS)</td><td>Yes</td><td>Yes</td></tr>
             <tr><th scope="row">Design transparency</th><td>Partial</td><td>S-box opaque concern</td><td>Published</td><td>Published</td><td>Published</td><td>Published</td><td>Published</td></tr>
@@ -1660,6 +1661,7 @@ function render(): void {
   const activeEl = document.activeElement as HTMLElement | null;
   const focusId = activeEl?.id;
   const flipIndex = activeEl?.dataset.flipIndex;
+  const copyKey = activeEl?.dataset.copyKey;
   let cursorStart = 0;
   let cursorEnd = 0;
   const carryCursor = supportsSelection(activeEl);
@@ -1749,11 +1751,27 @@ function render(): void {
     </main>
   `;
 
+  // An HTML textarea start tag discards a leading newline in its literal content.
+  // Restore the same values the digest computations used through the DOM property.
+  const textInputs = {
+    'intro-input': state.intro.input,
+    'sm3-input': state.sm3.input,
+    'streebog-input': state.streebog.input,
+    'kupyna-input': state.kupyna.input,
+    'anchors-input': state.anchors.input,
+  };
+  for (const [id, value] of Object.entries(textInputs)) {
+    const input = document.getElementById(id) as HTMLTextAreaElement | null;
+    if (input) input.value = value;
+  }
+
   const restored = focusId
     ? document.getElementById(focusId)
     : flipIndex !== undefined
       ? app.querySelector<HTMLButtonElement>(`[data-flip-index="${CSS.escape(flipIndex)}"]`)
-      : null;
+      : copyKey !== undefined
+        ? app.querySelector<HTMLButtonElement>(`[data-copy-key="${CSS.escape(copyKey)}"]`)
+        : null;
   if (restored) {
     restored.focus({ preventScroll: true });
     if (supportsSelection(restored)) {

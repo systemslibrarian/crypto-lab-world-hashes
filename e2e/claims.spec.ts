@@ -41,7 +41,7 @@ test('Bash is hashed live, and its KAT row is sourced to the clause it comes fro
   // The badge count and the table it summarises must agree — a cross-check
   // between two surfaces, not an assertion against a number this test invents.
   const badge = (await page.locator('.badge-verified').textContent()) ?? '';
-  const [, passed, total] = badge.match(/(\d+)\/(\d+) test vectors verified/) ?? [];
+  const [, passed, total] = badge.match(/(\d+)\/(\d+) selected known-answer checks passed/) ?? [];
   expect(Number(passed)).toBe(Number(total));
 
   await page.locator('#tab-decision').click();
