@@ -274,7 +274,13 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('details[open]')).toHaveCount(0);
 
   // ── The live self-test, and the digests it vouches for ───────────────────
-  await expect(page.locator('.badge-verified')).toHaveText('✓ 19/19 test vectors verified');
+  // 09a682a reworded this from "19/19 test vectors verified" to "19/19
+  // selected known-answer checks passed": what the page runs is a selection of
+  // known-answer checks, not the full published vector sets, and "verified"
+  // overstated what a browser self-test establishes.
+  await expect(page.locator('.badge-verified')).toHaveText(
+    '✓ 19/19 selected known-answer checks passed',
+  );
   await expect(page.locator('.badge-failed')).toHaveCount(0);
 
   // ── Every shipped control default ────────────────────────────────────────
