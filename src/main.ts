@@ -1586,8 +1586,8 @@ function renderNationalStandardsPanel(): string {
 
       <h3>The post-quantum continuation</h3>
       <p>
-        Quantum computers exist today. Q-Day would require a machine able to break
-        widely used public-key systems at real key sizes. Hash functions face a
+        Quantum computers already exist. A fault-tolerant machine can still be too small or slow
+        for Q-Day, when a quantum computer could break a deployed public-key system such as RSA. Hash functions face a
         different risk and can themselves be building blocks for post-quantum signatures.
       </p>
       <p class="standards-status" id="standards-status">
