@@ -1585,6 +1585,11 @@ function renderNationalStandardsPanel(): string {
       </p>
 
       <h3>The post-quantum continuation</h3>
+      <p>
+        Quantum computers exist today. Q-Day would require a machine able to break
+        widely used public-key systems at real key sizes. Hash functions face a
+        different risk and can themselves be building blocks for post-quantum signatures.
+      </p>
       <p class="standards-status" id="standards-status">
         <strong>Status.</strong> As of November 2026, NGCC is in its first round; the ICCS proposal pages
         list Round 1 candidates only (checked 18 November 2026). Nothing in round one is standardized or
