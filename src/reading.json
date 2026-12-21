@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Streebog specification",
+    "citation": "V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013.",
+    "doi": "10.17487/RFC6986",
+    "catalogId": null,
+    "checkedUtc": "2026-12-21",
+    "note": "The published GOST R 34.11-2012 hash-function reference."
+  },
+  {
+    "label": "SHA-256 comparison",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash-function standard for the SHA-256 comparison."
+  },
+  {
+    "label": "SHA-3 comparison",
+    "citation": "National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015.",
+    "doi": "10.6028/NIST.FIPS.202",
+    "catalogId": "CL11472",
+    "checkedUtc": "2026-12-21",
+    "note": "The hash-function standard for the SHA-3 comparison."
+  }
+]

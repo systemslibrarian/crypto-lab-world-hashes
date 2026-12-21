@@ -1,0 +1,68 @@
+{
+  "checkedUtc": "2026-12-21T13:46:17.002891+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "doi": "10.17487/RFC6986",
+      "crossrefDoi": "10.17487/rfc6986",
+      "title": "GOST R 34.11-2012: Hash Function",
+      "authors": [
+        "A. Degtyarev"
+      ],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "venue": "RFC 6986",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc6986",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6986",
+      "editionNote": "Bibliographic construction/standard reference only; shipped reference artifacts, security updates and experimental claims are unchanged. The official RFC byline includes editor V. Dolmatov; Crossref lists only author A. Degtyarev.",
+      "editors": [
+        "V. Dolmatov"
+      ],
+      "catalogIdentityStatus": "Unresolved after bounded DOI searches; no absence claim."
+    },
+    {
+      "catalogId": "CL18621",
+      "catalogRowAtCheck": 43654,
+      "doi": "10.6028/NIST.FIPS.180-4",
+      "crossrefDoi": "10.6028/nist.fips.180-4",
+      "title": "Secure hash standard",
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": "2015",
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
+      "note": null
+    },
+    {
+      "catalogId": "CL11472",
+      "catalogRowAtCheck": 35038,
+      "doi": "10.6028/NIST.FIPS.202",
+      "crossrefDoi": "10.6028/nist.fips.202",
+      "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "crossrefTitle": [
+        "SHA-3 standard :"
+      ],
+      "crossrefSubtitle": [
+        "permutation-based hash and extendable-output functions"
+      ],
+      "authors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "crossrefAuthors": [
+        "National Institute of Standards and Technology (US)"
+      ],
+      "year": 2015,
+      "publisher": "National Institute of Standards and Technology (U.S.)",
+      "crossrefPages": null,
+      "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
+      "note": null
+    }
+  ]
+}
