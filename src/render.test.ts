@@ -13,10 +13,11 @@ beforeAll(async () => {
 
 describe('initial render', () => {
   // Seven since the national-standards panel landed as a tab (was six, and
-  // five before the "Break it" attack lab).
-  it('mounts the seven exhibit tabs', () => {
+  // five before the "Break it" attack lab), and the student Challenge after them.
+  it('mounts the seven exhibit tabs and the Challenge tab', () => {
     const tabs = document.querySelectorAll('[role="tab"]');
-    expect(tabs).toHaveLength(7);
+    expect(tabs).toHaveLength(8);
+    expect(tabs[7]?.id).toBe('tab-challenge');
     expect(document.querySelector('#tab-break')?.textContent).toContain('Break it');
   });
 

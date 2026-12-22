@@ -6,6 +6,8 @@ World Hashes demonstrates five national cryptographic hash standards — SM3 (Ch
 
 The page opens with a **ground-floor "what is a cryptographic hash?" panel** that defines the four properties — deterministic, fixed-length, one-way, collision-resistant — and demonstrates them live (type anything and watch the digest stay 256 bits while a single extra character scrambles it). Every construction term (Merkle–Damgård, sponge, wide-pipe, S-box, Miyaguchi–Preneel, Keccak-f[1600], length-extension) is glossed inline on hover/focus, and a "Constructions 101" note contrasts block-chaining (SM3, SHA-256, and the wide-pipe variants Streebog and Kupyna) against absorb-and-squeeze (SHA-3 and Bash) so a newcomer can follow the rest.
 
+In the last tab, a **Challenge** asks you to write a birthday search yourself, in Python, in the page. The target is SM3 with its digest cut down to 24 bits, and you compare the number of hashes your search needed with the birthday expectation.
+
 The [DSTU catalog](https://online.budstandart.com/ua/catalog/doc-page?id_doc=66229) records Kupyna's adoption on December 2, 2014 and its effective date of April 1, 2015. The [designers' specification, §3](https://okazymyrov.github.io/assets/attachments/articles/2015/58cb6bac0ab79a40bdf2ca16a5f6f8.pdf) permits byte-aligned outputs from 8 to 512 bits. This lesson implements 256 and 512 bits. [KISA](https://seed.kisa.or.kr/kisa/algorithm/EgovLSHInfo.do) dates LSH's development to 2014. TTA issued TTAK.KO-12.0276 in December 2015, and the [Korean national registry](https://www.kssn.net/search/stddetail.do?itemNo=K001010120989) records KS X 3262 in 2018 and its confirmation in 2023.
 
 ## When to Use It
@@ -26,7 +28,7 @@ The [DSTU catalog](https://online.budstandart.com/ua/catalog/doc-page?id_doc=662
 
 **[systemslibrarian.github.io/crypto-lab-world-hashes](https://systemslibrarian.github.io/crypto-lab-world-hashes/)**
 
-A ground-floor intro panel plus seven exhibits, one per tab. The seventh is a text-only standards panel:
+A ground-floor intro panel plus seven exhibits, one per tab, and a Challenge as the last tab. The seventh exhibit is a text-only standards panel:
 
 0. **What is a cryptographic hash?** — compare two messages and count the changed SHA-256 bits. A disclosure explains preimage and collision resistance. [NIST hash function definitions](https://csrc.nist.gov/glossary/term/cryptographic_hash_function)
 1. **SM3 (China)** with SHA-256 side-by-side, a labelled **Merkle–Damgård mechanism diagram** (message blocks chaining through a compression function to an exposed final state → length-extension), and a **user-driven avalanche** — select a Unicode code point to replace in text mode, or toggle one bit automatically in a nonempty hex input.
@@ -41,8 +43,59 @@ A ground-floor intro panel plus seven exhibits, one per tab. The seventh is a te
    - **A real birthday collision search.** Truncate any of the eleven digests to 8–32 bits and watch a genuine search find two distinct inputs that agree on that prefix — rechecked, with the full digests shown differing. The measured hash count is compared against √(π/2·2ⁿ). Starve the budget and the verdict refuses to claim anything.
 6. **Seven-way comparison table + decision tree**, with the **Trust-level column explicitly labelled editorial opinion** and each grade sourced in an expandable note (e.g. Streebog's caution cites Perrin, IACR ToSC 2019, on the shared S-box).
 7. **National standards** (the seventh tab) — text only: why a national standard has usually meant the same mathematical family with a different construction, parameters and specification owner (SM3 beside SHA-256, SM4 beside AES, SM2 beside ECDSA), and how China's NGCC competition, which has a hash track of its own, continues that pattern into post-quantum algorithms. See *National standards panel* below.
+8. **Challenge** (the last tab) — write the collision search of exhibit 5 yourself in Python and measure it: find two different inputs whose SM3 digests share their first 24 bits, within 20,000 hashes. See *Challenge* below.
 
 All hash outputs are real — no simulation. Every digest is produced in your browser by [`src/hashes.ts`](src/hashes.ts), the same module the test suite checks. Each exhibit shows a **visual avalanche diff** (changed hex nibbles highlighted, with bit-diffusion percentage against the ideal ~50%) and a live **input byte-length** readout. Nothing is sent to a server — all hashing is local.
+
+## Challenge: Find a Collision on Truncated SM3 in Python
+
+The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-world-hashes/#challenge) lets
+students write and run Python in the page. It has one exercise, at beginner level. The links
+`#challenge`, `#student-adversary` and `#attack-challenge` open it, and the panel is built once,
+so a program in the editor stays there while you look at other tabs.
+
+| What the program receives | What it must return |
+| --- | --- |
+| `oracle.info()`: this game's random 8-byte label and its budget of 20,000 hashes. `oracle.hash(inputs)`: for a list of up to 1,000 inputs, the first 24 bits (3 bytes) of each input's SM3 digest | `build_input(oracle) -> tuple[bytes, bytes]`: two different inputs with equal truncated digests |
+
+Python in the page has no SM3, so the game computes every truncated digest with the SM3
+function that Exhibit 1 uses, and counts each one. A game is won only when all of these are true:
+
+1. Both inputs start with this game's random label, so a collision from an earlier game does not count.
+2. The two inputs are different.
+3. Both inputs went through `oracle.hash` in this game. The game counts the hashes that `oracle.hash`
+   computes, and only those.
+4. The first 24 bits of their SM3 digests are equal.
+
+Every result also states how many hashes the game computed, at which hash the first match came,
+and the birthday expectation of √(π/2·2²⁴) ≈ 5,134 hashes. When you win, it also says that the two
+full 256-bit digests are still different. The full digest is the version without the truncation: by
+the same method, a collision on it would need about 2¹²⁸ hashes. Going over a limit (20,000 hashes,
+1,000 inputs in one call, 200 calls, 32 bytes in one input, 8 calls of `oracle.info()`), an
+exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+
+Predicted results, from theory with all 2²⁴ truncated digests equally likely:
+
+- The worked solution compares each new truncated digest with all earlier ones. It loses only
+  when 20,000 hashes hold no match: 1 game in 151,006.
+- The control is the same program with one line changed, so that it compares each new truncated
+  digest with the first one only. That is a search for a second input that matches one given
+  input, and the same budget wins about 1 game in 839.
+- The starter hashes two inputs and returns them. It wins 1 game in 16,777,216.
+
+The source for the two costs is [RFC 4270, section 2](https://datatracker.ietf.org/doc/html/rfc4270#section-2): finding
+two messages with the same hash value takes 2^(L/2) attempts, and finding a second message for one
+given message takes 2^L. The rules of the game are in `src/challenge/sm3-collision.ts`. The digests
+come from `src/hashes.ts`, and the truncation and the birthday expectation from
+`src/collision-search.ts`, the same code that the Break it tab uses. Python runs in the browser
+with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `world-hashes-python-kit.zip`, which plays the same game on
+your own computer. It needs Python 3.10 or newer and nothing else. Its SM3 is written in plain
+Python and checked against the two examples of GB/T 32905-2016. On your own computer a program can
+also compute SM3 without `oracle.hash`. The game does not count those hashes, so the comparison with
+the birthday expectation is fair only when every hash goes through `oracle.hash`. The source of the
+kit is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -134,6 +187,27 @@ npm test         # known-answer + render + accessibility tests
 npm run test:watch
 npm run typecheck
 ```
+
+## Build & Verify
+
+```bash
+npm test                          # unit tests and the Python kit tests
+npm run build                     # reading-list and publish checks, type check, production build
+npm run test:a11y                 # browser and accessibility tests on that build
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
+```
+
+- **171 unit tests**, 13 of them for the Challenge. They include the two SM3 examples of
+  GB/T 32905-2016.
+- **13 tests for the Python kit**, which has its own separate Python version of the game and of SM3.
+- **35 browser tests**, 13 of them for the Challenge. They run real Python in the page, and the
+  accessibility gate checks the Challenge tab after a finished run and after an error.
+- **40 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one
+  changes the production build and makes a named test fail. The measured hashes are in
+  `mutation-evidence-challenge.json`.
+
+`python/fixtures/sm3-collision.json` holds the digests that the page and the kit must both
+reproduce. They were made with the OpenSSL command line, not with this lab's code.
 
 ## Accessibility
 

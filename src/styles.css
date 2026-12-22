@@ -957,3 +957,52 @@ textarea {
 #further-reading ul { padding-left: 1.25rem; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+.challenge-callout {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--panel-strong);
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent);
+  --student-accent-ink: #08131d;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--panel-strong);
+  --student-surface: var(--panel);
+  --student-surface-2: var(--panel-strong);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--ink);
+  --student-text-dim: var(--ink);
+  --student-text-muted: var(--muted);
+  --student-neutral: var(--ink);
+  --student-neutral-bg: var(--panel-strong);
+  --student-ok: var(--green);
+  --student-ok-bg: color-mix(in srgb, var(--green) 14%, var(--panel));
+  --student-ok-ink: var(--ink);
+  --student-warning: var(--amber);
+  --student-warning-bg: color-mix(in srgb, var(--amber) 14%, var(--panel));
+  --student-alarm: var(--red);
+  --student-alarm-bg: color-mix(in srgb, var(--red) 14%, var(--panel));
+  --student-alarm-ink: var(--ink);
+  --student-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --student-display: 'Space Grotesk', 'Avenir Next', 'Segoe UI', sans-serif;
+  /* The last tab panel, drawn like the .panel cards of the other tabs. */
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}
+@media (max-width: 480px) {
+  #challenge { padding: 0.8rem; border-radius: 0.7rem; }
+}

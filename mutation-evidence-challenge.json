@@ -1,0 +1,250 @@
+{
+  "recordedAt": "2026-12-22T03:16:33.375Z",
+  "testFile": "src/challenge/sm3-collision.test.ts",
+  "sourceSha256": "52a293773a777a333f6b53b2513ded6db9712227270a8408064fb1e57af1ee5f",
+  "baselineArtifactSha256": "d5d7d20affe892e4632ed2ede0e4f3ed14836f5b22d46b465e35b869c676d7a7",
+  "restoredArtifactSha256": "d5d7d20affe892e4632ed2ede0e4f3ed14836f5b22d46b465e35b869c676d7a7",
+  "mutations": [
+    {
+      "name": "only input A needs the label",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "48ed4d98d06addbc7160f0189634adf5a17e5cd8c829831aa5a2f4672400e8f5",
+      "failedTest": "needs the label on both inputs, not only on one"
+    },
+    {
+      "name": "only input B needs the label",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "8403be13d3cd53166b896596f2e342633cfb03b5199c02bf194cc6e059f7da74",
+      "failedTest": "needs the label on both inputs, not only on one"
+    },
+    {
+      "name": "the label may be anywhere in the input",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "4991a2cc853d7f17741f03c3ee202b89f5f404b393021d8324257249e60ef2dd",
+      "failedTest": "needs the label on both inputs, not only on one"
+    },
+    {
+      "name": "the same input twice counts as two",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "bf85683a5db1daa5ea4e8e2fc3ac2c9dd5c55a7d5d8e9659a7d28ecaef9cdde5",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "one hashed input is enough",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "5039502269711a8553bbb3b210dec97cf4e5f9ef4bbe527d9b655027d242258a",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "only input A must be hashed",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "412b3b1dd9561fa9857f8b2e5980948c21cbd7e6ab772056c01f373b3982cc62",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "inputs need not be hashed",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "070a5f9f352e32b2ce145fcc832776246d13887b9800262b0a0b88ff52a54e85",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "any two truncated digests match",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "59b38a7aca2a465876318886213337c2a323d5b9dac02f0954501b1c5a1bd4f5",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "20 bits are enough for a match",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "9933021e20460102a7ff3863620c414582c98355dd17d343af3352d39096692d",
+      "failedTest": "needs all 24 bits to agree: 23 are not enough"
+    },
+    {
+      "name": "the label is dropped from the win",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "db8fe6e81c8c7415474630880a40b002b6ad6aba5e0e4cce5c7fb0cde8f1c736",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "different inputs are dropped from the win",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "b0bcc080173bfd8220756d0c5476bf6c12d3626b26f2776271ae0f42c090974d",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "counted hashes are dropped from the win",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "87f2542e8fe85eb213228a34313a3744af1ad3356260596c36175d181f018c77",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "the match is dropped from the win",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "13bc041dd15b7d2b871b6f0123f4d0201eef95e128dbf62311f91cb049ce0044",
+      "failedTest": "needs the label, two different inputs, counted hashes and a match, each on its own"
+    },
+    {
+      "name": "another hash function",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "429536b880ff56ad6159082f3300940097980af01582ee22b3cc7d7bfa5fea01",
+      "failedTest": "gives the first 24 bits of the published and the OpenSSL digests"
+    },
+    {
+      "name": "the oracle drops the last of the 24 bits",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "f59d7934ecfe18a48cc87c4fd53d146ddc7f640498535d7cb0a948327c407c3b",
+      "failedTest": "gives the first 24 bits of the published and the OpenSSL digests"
+    },
+    {
+      "name": "the last bits instead of the first",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "fd1812717af56afa9b168f6053c9399c81112b8e37c0363492b5e0bba5fa7e42",
+      "failedTest": "gives the first 24 bits of the published and the OpenSSL digests"
+    },
+    {
+      "name": "a different truncation width than the page says",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "3dd068a5f096c8f8972b92f1f8554559541474a21e4009e508a7e989414c6da7",
+      "failedTest": "pins the width, the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "every game has the same label",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "2301013f67cc1fa26a348fa998a3cb4ce8b68a46e29dced3c9a96f8b5db3c347",
+      "failedTest": "draws a new random label for every game"
+    },
+    {
+      "name": "a shorter label",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "83fe61ba9eae2698f90cdf1ba697003a04d71564d5ac755514212c718c9411da",
+      "failedTest": "pins the width, the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "info() shows a label that is not the one judged",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "ee9a3e3b60d680f9828657743a2e9cd73f9593ebed5a181309754da50031b039",
+      "failedTest": "pins the width, the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "info() hides the budget",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "9b49535d08e8b9083d997a5cc762dedfe966eb34404cfaa6d75a412f5db33eba",
+      "failedTest": "pins the width, the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "a larger budget",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "14f6ed55fd85dd95cedcedb03360a8d976ecbff5527290c22a67395c5591334c",
+      "failedTest": "pins the width, the budget, the limits and what info() discloses"
+    },
+    {
+      "name": "the budget counts calls, not inputs",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "f2e26813ed50c8f25cfe69fddd00b916d487e4401a736a5e5e0354080b083f36",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "longer lists in one call",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "34972592edd252e4c8d38e926f19fc146d7d6be36e96da4346d24d75dc952e64",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "longer inputs",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "fc7f37b760d4a42bfa7ed6e199a52be51cf336d44c12920107f2df310166a74e",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "50d845c50ffadee793a096364c4e425042e526e8c6322a080f56b07f5de4a752",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "more free info() calls than the page says",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "e280f5a48c04eaf41440f786a0d5d644ee921b3b421bb74e0f03cc2d174d8d4a",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "an empty list is accepted",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "b8184d3a6e9ab65a45d7a07b437f86f999757159c37fc6a611881fb7d5d0c17e",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "one input is taken as a list",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "72ff1fdf7ee835c1f6232529ee1f65253d9affda4e9af5811b17d703ef291877",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "a longer answer is cut to two inputs",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "0200dbea2b7f2a6b0a505dcdae082a58ca95796a66f76a63db06f8e5f29e2fd6",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "input A is read twice and input B is never read",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "82ab33de48b9a7bef6888a0f04028d03b04915e4128e1d5217227dad6c48f587",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "text is quietly turned into bytes",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "539be72c9076f70f25960e413939f1ddba2b975d75a48df6a12dc4dca687b15e",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "57ff3e96c8eebe157cbb017bcdba8317889803fc2165d3c321d75015e727a5e0",
+      "failedTest": "stops the game on a wrong answer, a wrong list, extra calls or too many hashes"
+    },
+    {
+      "name": "hashes from oracle.hash are not recorded",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "0e68f676fa5f73609e2577ded7ff04824da1d6825917d280a3a30a94266f2470",
+      "failedTest": "is won by a birthday search in fresh games"
+    },
+    {
+      "name": "one input hashed twice counts as a match",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "570f11df509a8845a23fef75c7f83f8121c92765d9c23e0112dc84c1e0d776ae",
+      "failedTest": "counts every input, and hashing one input twice is no match"
+    },
+    {
+      "name": "the first match is reported one hash late",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "02ee986fd9f65dbb3b105933a9b2b5768d9ada0511ceb464f53354c75c3280aa",
+      "failedTest": "finds the first match where OpenSSL found it"
+    },
+    {
+      "name": "the full digests are said to differ when they do not",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "c115d1a6be661f05b65b989b943c89171a5a177834701b10cc358067df9fc972",
+      "failedTest": "explains the first condition that failed, and the work, in plain words"
+    },
+    {
+      "name": "the message names the wrong input",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "ae6d4ca115d6897f18cd29ba3db9ff358ff5764dccdbb413fb240183d1961a09",
+      "failedTest": "explains the first condition that failed, and the work, in plain words"
+    },
+    {
+      "name": "the record hides the birthday expectation",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "a60c34741e941baa0bdaed5d7b2684b2ee0d54d6ea2b2b7353042a43c56799b0",
+      "failedTest": "keeps a record of both inputs, every check and the work"
+    },
+    {
+      "name": "a loss hides the match that was there",
+      "file": "src/challenge/sm3-collision.ts",
+      "artifactSha256": "e042208238a71181205abb6149f1f1836d5f8b0dac7c14f7b52201433bccb1e9",
+      "failedTest": "explains the first condition that failed, and the work, in plain words"
+    }
+  ],
+  "allKilled": true
+}

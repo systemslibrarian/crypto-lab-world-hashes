@@ -20,8 +20,14 @@ import {
   findTruncatedCollision,
 } from './collision-search';
 import type { CollisionResult } from './collision-search';
+import { mountWorldHashesChallenge } from './student-challenge';
 
-type TabId = 'sm3' | 'streebog' | 'kupyna' | 'anchors' | 'break' | 'decision' | 'standards';
+/** The Challenge panel: one element for the life of the page, put into the last tab by render(). */
+const challengeRoot = document.createElement('div');
+challengeRoot.id = 'challenge';
+let challengeMounted = false;
+
+type TabId = 'sm3' | 'streebog' | 'kupyna' | 'anchors' | 'break' | 'decision' | 'standards' | 'challenge';
 type InputMode = 'text' | 'hex';
 type DigestSize = 256 | 512;
 
@@ -1686,7 +1692,8 @@ function render(): void {
     { id: 'anchors', label: '4. Anchors' },
     { id: 'break', label: '5. Break it' },
     { id: 'decision', label: '6. Comparison' },
-    { id: 'standards', label: '7. Standards' }
+    { id: 'standards', label: '7. Standards' },
+    { id: 'challenge', label: 'Challenge' }
   ];
 
   const tabButtons = tabs.map((t) => {
@@ -1707,7 +1714,9 @@ function render(): void {
     break: renderBreakItExhibit(),
     anchors: renderAnchorsExhibit(),
     decision: renderDecisionExhibit(),
-    standards: renderNationalStandardsPanel()
+    standards: renderNationalStandardsPanel(),
+    // Filled below with the one Challenge element, which render() never draws again.
+    challenge: ''
   };
 
   const panelSections = tabs.map((t) => {
@@ -1743,6 +1752,7 @@ function render(): void {
           </p>
         </aside>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       ${renderIntroExhibit()}
 
@@ -1755,6 +1765,16 @@ function render(): void {
       ${panelSections}
     </main>
   `;
+
+  // The Challenge panel is built once, the first time its tab opens. Every render puts
+  // that same element back into its freshly drawn tab panel, so a student's program and
+  // results survive. This happens before the focus restore below, which can then find a
+  // focused control in it. A shared program (#share=...) is read when the panel is built.
+  document.getElementById('panel-challenge')?.append(challengeRoot);
+  if (state.activeTab === 'challenge' && !challengeMounted) {
+    challengeMounted = true;
+    mountWorldHashesChallenge(challengeRoot);
+  }
 
   // An HTML textarea start tag discards a leading newline in its literal content.
   // Restore the same values the digest computations used through the DOM property.
@@ -1821,8 +1841,7 @@ function wireEvents(): void {
 
     const tab = target.closest<HTMLButtonElement>('[data-tab-target]');
     if (tab?.dataset.tabTarget) {
-      state.activeTab = tab.dataset.tabTarget as TabId;
-      render();
+      selectTab(tab.dataset.tabTarget as TabId);
       return;
     }
 
@@ -1922,8 +1941,11 @@ function wireEvents(): void {
     }
   });
 
-  // Composition committed — render once to reflect the final character.
-  document.addEventListener('compositionend', () => {
+  // Composition committed — render once to reflect the final character. Not for
+  // the Challenge editor: it is not part of this page's state, and a render would
+  // move it and end the student's typing.
+  document.addEventListener('compositionend', (event) => {
+    if (challengeRoot.contains(event.target as Node | null)) return;
     render();
   });
 
@@ -1954,8 +1976,7 @@ function wireEvents(): void {
       event.preventDefault();
       const tabId = tabs[nextIndex].dataset.tabTarget as TabId | undefined;
       if (tabId) {
-        state.activeTab = tabId;
-        render();
+        selectTab(tabId);
         // render() rebuilds the DOM, so the old tab nodes are detached. Focus the
         // freshly rendered tab by id (selection follows focus, per the ARIA tabs
         // automatic-activation pattern). preventScroll matches render()'s own
@@ -1966,9 +1987,44 @@ function wireEvents(): void {
   });
 }
 
+/** Open a tab. Opening the Challenge puts #challenge in the address; any other tab takes it out. */
+function selectTab(tabId: TabId): void {
+  state.activeTab = tabId;
+  if (tabId === 'challenge') {
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  } else if (['#challenge', '#student-adversary', '#attack-challenge'].includes(location.hash)) {
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+  }
+  render();
+}
+
+/**
+ * True when the address asks for the Challenge: #challenge, a shared program (#share=...),
+ * or one of the two names that earlier Challenge links in the Crypto Lab catalog used.
+ */
+function challengeInAddress(): boolean {
+  if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+    return true;
+  }
+  return location.hash === '#challenge' || location.hash.startsWith('#share=');
+}
+
 function boot(): void {
+  const linked = challengeInAddress();
+  if (linked) state.activeTab = 'challenge';
   render();
   wireEvents();
+  // A shared program (#share=...) scrolls its panel into view by itself.
+  if (linked && location.hash === '#challenge') challengeRoot.scrollIntoView({ block: 'start' });
+  window.addEventListener('hashchange', () => {
+    if (!challengeInAddress()) return;
+    if (state.activeTab !== 'challenge') {
+      state.activeTab = 'challenge';
+      render();
+    }
+    challengeRoot.scrollIntoView({ block: 'start' });
+  });
 }
 
 boot();

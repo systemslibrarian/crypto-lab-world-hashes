@@ -1,0 +1,44 @@
+{
+  "source": "published_examples: SM3 examples 1 and 2 of GB/T 32905-2016, as printed in draft-sca-cfrg-sm3-02, appendix A.1 and A.2 (https://datatracker.ietf.org/doc/html/draft-sca-cfrg-sm3-02#appendix-A). search: the label is an arbitrary test value; every input is the label followed by a counter.",
+  "computed_with": "OpenSSL 3.0.13 command line: \"openssl dgst -sm3 -r\" over one file per input. Neither the lab nor this kit produced these digests, and the same command gives both published examples. The odds are an exact product (birthday search) and an exact power (one fixed input), calculated in a short separate script with 2^24 equally likely values.",
+  "published_examples": [
+    {
+      "message_hex": "616263",
+      "digest_hex": "66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0"
+    },
+    {
+      "message_hex": "61626364616263646162636461626364616263646162636461626364616263646162636461626364616263646162636461626364616263646162636461626364",
+      "digest_hex": "debe9ff92275b8a138604889c18e5a4d6fdb70e5387e5765293dcba39c0c5732"
+    }
+  ],
+  "search": {
+    "truncated_bits": 24,
+    "budget": 20000,
+    "label_hex": "0123456789abcdef",
+    "input_rule": "label, then the counter as 4 bytes with the highest byte first; counters 0 to 19999",
+    "first_truncated_digests_hex": [
+      "e0a38a",
+      "3caaf1",
+      "113ba1",
+      "2e6285"
+    ],
+    "first_match": {
+      "hash_number": 3206,
+      "counter_a": 1234,
+      "counter_b": 3205,
+      "input_a_hex": "0123456789abcdef000004d2",
+      "input_b_hex": "0123456789abcdef00000c85",
+      "truncated_digest_hex": "64ec59",
+      "digest_a_hex": "64ec599b14b7a91b9413c6cb6336749dc8228d6f4224d2f3d8b04fc621e349c5",
+      "digest_b_hex": "64ec593fdf51dce3398bb44163111804b1f9d65e1aba637ac020a0eed796788d"
+    },
+    "different_truncated_digests": 19986,
+    "later_inputs_that_match_input_0": 0
+  },
+  "odds": {
+    "square_root": 4096,
+    "birthday_expectation": 5134,
+    "birthday_search_loses_one_game_in": 151006,
+    "one_fixed_input_wins_one_game_in": 839
+  }
+}

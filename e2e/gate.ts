@@ -11,8 +11,8 @@ export const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 /** A phone-width viewport, for the WCAG 1.4.10 reflow half of the gate. */
 export const NARROW = { width: 380, height: 800 };
 
-/** The seven exhibit tabs, in the order the tablist renders them. */
-export const TAB_IDS = ['sm3', 'streebog', 'kupyna', 'anchors', 'break', 'decision', 'standards'] as const;
+/** The seven exhibit tabs and the student Challenge, in the order the tablist renders them. */
+export const TAB_IDS = ['sm3', 'streebog', 'kupyna', 'anchors', 'break', 'decision', 'standards', 'challenge'] as const;
 
 /**
  * Shared machinery for the WCAG gate.
@@ -217,7 +217,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Init scripts run in every frame. The Challenge's Python runs in a sandboxed frame
+  // without storage, where this line would throw, so it runs in the page itself only.
+  await page.addInitScript((t) => { if (window.top === window) localStorage.setItem('theme', t); }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -260,8 +262,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // (`display:none !important`) while staying in the DOM so its JS keeps working.
   await expect(page.locator('#theme-toggle')).toBeHidden();
 
-  // ── Tabs: seven, exactly one selected, six panels hidden ─────────────────
-  await expect(page.locator('.tabs[role="tablist"] .tab-button')).toHaveCount(7);
+  // ── Tabs: seven exhibits and the Challenge, exactly one selected, seven panels hidden ──
+  await expect(page.locator('.tabs[role="tablist"] .tab-button')).toHaveCount(8);
   await expect(page.locator('#tab-sm3')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#panel-sm3')).toBeVisible();
   for (const id of TAB_IDS.filter((t) => t !== 'sm3')) {
@@ -958,4 +960,20 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.locator('#tab-sm3').hover();
   await scanAt('the finished page with an inactive tab hovered');
+
+  // ── The Challenge, the last tab: every folded part open, once with a finished batch and
+  // once with a run that stopped on an error. The worked search loses a game only when
+  // 20,000 hashes hold no match, which theory puts at 1 game in 151,006, so ten wins are expected.
+  await openTab(page, 'challenge');
+  await expect(page).toHaveURL(/#challenge$/);
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge result');
+  await page.locator('#student-code').fill('def build_input(oracle) -> tuple[bytes, bytes]:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge error');
 }

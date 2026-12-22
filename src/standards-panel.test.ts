@@ -26,7 +26,8 @@ const open = (target: string): void => {
 describe('national-standards panel', () => {
   it('is the seventh tab, hidden until selected', () => {
     const tabs = Array.from(document.querySelectorAll('[role="tab"]')).map((t) => t.id);
-    expect(tabs).toEqual(['tab-sm3', 'tab-streebog', 'tab-kupyna', 'tab-anchors', 'tab-break', 'tab-decision', 'tab-standards']);
+    // The student Challenge is the last tab, after the seven exhibits.
+    expect(tabs).toEqual(['tab-sm3', 'tab-streebog', 'tab-kupyna', 'tab-anchors', 'tab-break', 'tab-decision', 'tab-standards', 'tab-challenge']);
 
     open('sm3');
     const section = document.querySelector<HTMLElement>('#panel-standards');

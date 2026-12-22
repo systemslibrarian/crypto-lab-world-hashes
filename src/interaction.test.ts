@@ -47,19 +47,20 @@ describe('keyboard tab navigation (ARIA tabs)', () => {
     expect(document.getElementById('panel-sm3')?.hasAttribute('hidden')).toBe(true);
   });
 
+  // The last tab is the student Challenge, after the seven exhibits.
   it('ArrowLeft wraps from the first tab to the last', () => {
     tab('sm3').click();
     pressKey(tab('sm3'), 'ArrowLeft');
-    expect(document.activeElement?.id).toBe('tab-standards');
-    expect(tab('standards').getAttribute('aria-selected')).toBe('true');
+    expect(document.activeElement?.id).toBe('tab-challenge');
+    expect(tab('challenge').getAttribute('aria-selected')).toBe('true');
   });
 
   it('Home and End jump to the first and last tab', () => {
     tab('streebog').click();
     pressKey(tab('streebog'), 'End');
-    expect(document.activeElement?.id).toBe('tab-standards');
+    expect(document.activeElement?.id).toBe('tab-challenge');
 
-    pressKey(tab('standards'), 'Home');
+    pressKey(tab('challenge'), 'Home');
     expect(document.activeElement?.id).toBe('tab-sm3');
   });
 
