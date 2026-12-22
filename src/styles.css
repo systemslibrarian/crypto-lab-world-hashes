@@ -7,7 +7,7 @@
   --panel: #0e1825;
   --panel-strong: #132132;
   --border: #22354d;
-  --control-border: #657a95;
+  --control-border: #8da3c0;
   --accent: #6ecfff;
   --accent-soft: rgba(110, 207, 255, 0.18);
   --amber: #ffb84d;
@@ -198,7 +198,7 @@ textarea:focus-visible {
      divider — right for .panel, .digest-block and table rules, and no boundary
      at all here. Measured against what surrounds the button:
        --border         1.52:1 dark, 1.42:1 light
-       --control-border 4.35:1 dark, 4.12:1 light
+       --control-border at least 3:1 over the overlapping dark washes; 4.12:1 light
      The 1.4.11 spec this repo shipped could not see it: it queried only
      `textarea, input[type='text'], select`, which is exactly the set
      --control-border was already applied to. */

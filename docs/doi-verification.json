@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-22T02:02:43.120365+00:00",
+  "checkedUtc": "2026-12-22T02:28:01.709073+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -143,5 +143,6 @@
       }
     ]
   },
-  "enrichmentScope": "Minimum-four current catalog work selection for construction foundations and secure implementation components. Defining publications and normative standards selected for their actual layer; historical transform/tree papers do not certify custom compositions or add scientific acceptance credit."
+  "enrichmentScope": "Minimum-four current catalog work selection for construction foundations and secure implementation components. Defining publications and normative standards selected for their actual layer; historical transform/tree papers do not certify custom compositions or add scientific acceptance credit.",
+  "presentationMaintenance": "Dark control-border token strengthened to #8da3c0 to retain at least 3:1 non-text contrast over the overlapping body gradient washes after page-height changes. Light-theme token and cryptographic code unchanged. Existing contrast thresholds retained."
 }
