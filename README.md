@@ -169,6 +169,8 @@ npm run deploy
 - **Streebog specification.** V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. [doi:10.17487/RFC6986](https://doi.org/10.17487/RFC6986). The published GOST R 34.11-2012 hash-function reference.
 - **SHA-256 comparison.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the SHA-256 comparison.
 - **SHA-3 comparison.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The hash-function standard for the SHA-3 comparison.
+- **Merkle–Damgård construction foundation.** Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO ’89, LNCS 435, pp. 416–427, 1990. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm.
+- **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function.
 
 <!-- END GENERATED FURTHER READING -->
 
