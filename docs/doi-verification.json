@@ -103,6 +103,53 @@
       "checkedUtc": "2026-12-22T02:02:43.120347+00:00",
       "catalogRowAtCheck": 44903,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.46586/tosc.v2019.i1.302-329",
+      "title": "Partitions in the S-Box of Streebog and Kuznyechik",
+      "authors": [
+        "Léo Perrin"
+      ],
+      "year": 2019,
+      "venue": "IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329",
+      "publisher": "Ruhr University Bochum",
+      "catalogId": "CL2420",
+      "citation": "Léo Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329, 2019.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.46586/tosc.v2019.i1.302-329",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched between the Master Catalog row and OpenAlex on 2026-12-23; the note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1109/18.746787",
+      "title": "On the Security of Iterated Message Authentication Codes",
+      "authors": [
+        "Bart Preneel",
+        "Paul C. van Oorschot"
+      ],
+      "year": 1999,
+      "venue": "IEEE Transactions on Information Theory 45(1), pp. 188–199",
+      "publisher": "Institute of Electrical and Electronics Engineers",
+      "catalogId": "CL20407",
+      "citation": "Bart Preneel, Paul C. van Oorschot. On the Security of Iterated Message Authentication Codes. IEEE Transactions on Information Theory 45(1), pp. 188–199, 1999.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/18.746787",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched between the Master Catalog row and OpenAlex on 2026-12-23; the note was checked against the OpenAlex abstract."
+    },
+    {
+      "doi": "10.1145/191177.191231",
+      "title": "Parallel Collision Search with Application to Hash Functions and Discrete Logarithms",
+      "authors": [
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1994,
+      "venue": "Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218",
+      "publisher": "Association for Computing Machinery",
+      "catalogId": "CL11323",
+      "citation": "Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/191177.191231",
+      "catalogIdentityStatus": "Exact DOI, title, year and first author matched between the Master Catalog row and OpenAlex on 2026-12-23; the note was checked against the OpenAlex abstract."
     }
   ],
   "catalogSelection": {

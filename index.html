@@ -185,17 +185,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications for the cryptographic components and comparisons named below.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Streebog specification.</strong> V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. <a href="https://doi.org/10.17487/RFC6986" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6986</a>. The published GOST R 34.11-2012 hash-function reference.</li>
-      <li role="listitem"><strong>SHA-256 comparison.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash-function standard for the SHA-256 comparison.</li>
-      <li role="listitem"><strong>SHA-3 comparison.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. The hash-function standard for the SHA-3 comparison.</li>
-      <li role="listitem"><strong>Merkle–Damgård construction foundation.</strong> Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO ’89, LNCS 435, pp. 416–427, 1990. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm.</li>
-      <li role="listitem"><strong>HMAC authentication construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function.</li>
+      <li><strong>Streebog specification.</strong> V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. <a href="https://doi.org/10.17487/RFC6986" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC6986</a>. The published GOST R 34.11-2012 hash-function reference.</li>
+      <li><strong>Streebog S-box structure.</strong> Léo Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329, 2019. <a href="https://doi.org/10.46586/tosc.v2019.i1.302-329" target="_blank" rel="noopener noreferrer">doi:10.46586/tosc.v2019.i1.302-329</a>. Finds a third decomposition of the S-box that Streebog shares with Kuznyechik, a strong algebraic structure that the designers never described, and reports no attack built on it; it is the source of the S-box note in Exhibit 2 and of Streebog’s “Use with caution” grade in the comparison table.</li>
+      <li><strong>SHA-256 comparison.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The hash-function standard for the SHA-256 comparison.</li>
+      <li><strong>SHA-3 comparison.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. The hash-function standard for the SHA-3 comparison.</li>
+      <li><strong>Merkle–Damgård construction foundation.</strong> Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO ’89, LNCS 435, pp. 416–427, 1990. <a href="https://doi.org/10.1007/0-387-34805-0_39" target="_blank" rel="noopener noreferrer">doi:10.1007/0-387-34805-0_39</a>. Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm.</li>
+      <li><strong>Attacks on MACs built from hash functions.</strong> Bart Preneel, Paul C. van Oorschot. On the Security of Iterated Message Authentication Codes. IEEE Transactions on Information Theory 45(1), pp. 188–199, 1999. <a href="https://doi.org/10.1109/18.746787" target="_blank" rel="noopener noreferrer">doi:10.1109/18.746787</a>. Examines MACs built directly from unkeyed hash functions, among them the secret-prefix method behind the naive tag = H(secret ‖ message) that Exhibit 5 forges, and gives a forgery attack on every deterministic iterated MAC that needs about 2^(n/2) known message–tag pairs for n bits of internal state.</li>
+      <li><strong>HMAC authentication construction.</strong> H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. <a href="https://doi.org/10.17487/RFC2104" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC2104</a>. The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function.</li>
+      <li><strong>Collision search at scale.</strong> Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994. <a href="https://doi.org/10.1145/191177.191231" target="_blank" rel="noopener noreferrer">doi:10.1145/191177.191231</a>. Takes collision search by pseudo-random walks, which needs little memory, and spreads it across many processors; its example machine would expect an MD5 collision in 24 days. It is the large-scale form of the birthday search that Exhibit 5 runs on truncated digests and that the Challenge asks you to write.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-world-ciphers/">World Ciphers</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/">Hash Zoo</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-babel-hash/">Babel Hash</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mac-race/">MAC Race</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-merkle-vault/">Merkle Vault</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer style="text-align:center; padding: 1.5rem; font-size: 0.85rem; color: var(--muted); margin-top: 2rem;">
       <p class="footer-related">

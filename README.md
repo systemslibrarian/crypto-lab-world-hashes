@@ -156,13 +156,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-world-ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/) — the encryption counterpart: Camellia, ARIA, SM4, and Kuznyechik national block ciphers.
-- [crypto-lab-hash-zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — SHA-256, SHA3-256, BLAKE3, and the Merkle–Damgård construction explained.
-- [crypto-lab-babel-hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/) — interactive SHA-256, SHA3-256, BLAKE3, and HMAC.
-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — HMAC, CMAC, Poly1305, and GHASH: turning hashes into authenticators.
-- [crypto-lab-merkle-vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/) — Merkle trees and inclusion proofs built on a hash function.
-
 ## Verified Correctness
 
 The hero shows a live self-test badge (e.g. `✓ 19/19 selected known-answer checks passed`). On every page load the app recomputes published **known-answer test vectors** and compares them byte-for-byte against published values. Where a vector appears in the algorithm's defining standard the table says so; the `"…lazy dog"` vectors are widely published reference values rather than standard vectors, and each entry carries its own provenance label in [`src/hashes.ts`](src/hashes.ts):
@@ -240,12 +233,29 @@ npm run deploy
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Streebog specification.** V. Dolmatov (editor), A. Degtyarev. GOST R 34.11-2012: Hash Function. RFC 6986, 2013. [doi:10.17487/RFC6986](https://doi.org/10.17487/RFC6986). The published GOST R 34.11-2012 hash-function reference.
+- **Streebog S-box structure.** Léo Perrin. Partitions in the S-Box of Streebog and Kuznyechik. IACR Transactions on Symmetric Cryptology 2019(1), pp. 302–329, 2019. [doi:10.46586/tosc.v2019.i1.302-329](https://doi.org/10.46586/tosc.v2019.i1.302-329). Finds a third decomposition of the S-box that Streebog shares with Kuznyechik, a strong algebraic structure that the designers never described, and reports no attack built on it; it is the source of the S-box note in Exhibit 2 and of Streebog’s “Use with caution” grade in the comparison table.
 - **SHA-256 comparison.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The hash-function standard for the SHA-256 comparison.
 - **SHA-3 comparison.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The hash-function standard for the SHA-3 comparison.
 - **Merkle–Damgård construction foundation.** Ivan Bjerre Damgård. A Design Principle for Hash Functions. Advances in Cryptology — CRYPTO ’89, LNCS 435, pp. 416–427, 1990. [doi:10.1007/0-387-34805-0_39](https://doi.org/10.1007/0-387-34805-0_39). Damgård’s original design-principle paper grounds the Merkle–Damgård construction discussed for SM3 and SHA-256 in the construction glossary. It is construction background, not a specification of each national hash algorithm.
+- **Attacks on MACs built from hash functions.** Bart Preneel, Paul C. van Oorschot. On the Security of Iterated Message Authentication Codes. IEEE Transactions on Information Theory 45(1), pp. 188–199, 1999. [doi:10.1109/18.746787](https://doi.org/10.1109/18.746787). Examines MACs built directly from unkeyed hash functions, among them the secret-prefix method behind the naive tag = H(secret ‖ message) that Exhibit 5 forges, and gives a forgery attack on every deterministic iterated MAC that needs about 2^(n/2) known message–tag pairs for n bits of internal state.
 - **HMAC authentication construction.** H. Krawczyk, M. Bellare, R. Canetti. HMAC: Keyed-Hashing for Message Authentication. RFC 2104, RFC Editor, 1997. [doi:10.17487/RFC2104](https://doi.org/10.17487/RFC2104). The HMAC construction specifies the keyed-hash composition used by the HMAC-SHA-256 comparison. A standalone digest and a message-authentication code have different roles; use each hash standard for the underlying function.
+- **Collision search at scale.** Paul C. van Oorschot, Michael J. Wiener. Parallel Collision Search with Application to Hash Functions and Discrete Logarithms. Proceedings of the 2nd ACM Conference on Computer and Communications Security (CCS ’94), pp. 210–218, 1994. [doi:10.1145/191177.191231](https://doi.org/10.1145/191177.191231). Takes collision search by pseudo-random walks, which needs little memory, and spreads it across many processors; its example machine would expect an MD5 collision in 24 days. It is the large-scale form of the birthday search that Exhibit 5 runs on truncated digests and that the Challenge asks you to write.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [World Ciphers](https://systemslibrarian.github.io/crypto-lab-world-ciphers/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+- [Babel Hash](https://systemslibrarian.github.io/crypto-lab-babel-hash/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+- [Merkle Vault](https://systemslibrarian.github.io/crypto-lab-merkle-vault/)
+
+<!-- END GENERATED RELATED DEMOS -->

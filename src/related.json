@@ -1,0 +1,22 @@
+[
+  {
+    "id": "world-ciphers",
+    "title": "World Ciphers"
+  },
+  {
+    "id": "hash-zoo",
+    "title": "Hash Zoo"
+  },
+  {
+    "id": "babel-hash",
+    "title": "Babel Hash"
+  },
+  {
+    "id": "mac-race",
+    "title": "MAC Race"
+  },
+  {
+    "id": "merkle-vault",
+    "title": "Merkle Vault"
+  }
+]
