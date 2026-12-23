@@ -122,17 +122,19 @@ textarea:focus-visible {
   left: 0;
 }
 
-.app-shell {
+/* The content column: <main> (the exhibits), then Further reading, Related
+   demos and the verse share its left and right edges. */
+.page-column {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 1.25rem;
+  padding: 0 1.25rem;
 }
 
 .muted {
   color: var(--muted);
 }
 
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
@@ -184,44 +186,70 @@ textarea:focus-visible {
   background: var(--panel-strong);
 }
 
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1rem 0;
+/* The exhibit strip. --strip-line is the cell boundary: the lab's control-border
+   colour, at least 3:1 against the page (over both background washes) and
+   against a cell, hovered or not. Each cell draws its own top and left line as
+   real borders, which the non-text contrast gate (e2e/nontext.ts) measures; the
+   list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-
-.tab-button {
-  /* --control-border, not --border. Every BUTTON on this page is filled with
-     --panel, which is within 1.09:1 of the page behind it in both themes, so the
-     edge is the control's only boundary (SC 1.4.11) and --border is a SURFACE
-     divider — right for .panel, .digest-block and table rules, and no boundary
-     at all here. Measured against what surrounds the button:
-       --border         1.52:1 dark, 1.42:1 light
-       --control-border at least 3:1 over the overlapping dark washes; 4.12:1 light
-     The 1.4.11 spec this repo shipped could not see it: it queried only
-     `textarea, input[type='text'], select`, which is exactly the set
-     --control-border was already applied to. */
-  border: 1px solid var(--control-border);
-  border-radius: 0.75rem;
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
   background: var(--panel);
   color: var(--ink);
-  padding: 0.62rem 0.85rem;
-  min-height: 44px;
-  min-width: 44px;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-
-.tab-button.active {
-  background: var(--accent-soft);
-  color: var(--ink-strong);
-  font-weight: 600;
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--muted); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 .tab-panel {
   display: none;
+  /* A tab click brings the panel's top to rest just under the sticky top bar. */
+  scroll-margin-top: 5rem;
 }
 
 .tab-panel.active {
@@ -282,9 +310,10 @@ textarea {
 
 .button-row button,
 .copy-btn {
-  /* See .tab-button. Same fill, same problem: 1.36:1 dark and 1.54:1 light
-     against the .panel gradient these sit on, 3.91:1 and 4.49:1 with
-     --control-border. */
+  /* --control-border, not --border (a surface divider, no boundary for a
+     control): a --panel fill measures 1.36:1 dark and 1.54:1 light against the
+     .panel gradient these sit on, the edge 3.91:1 and 4.49:1 with
+     --control-border (SC 1.4.11). */
   border: 1px solid var(--control-border);
   border-radius: 0.65rem;
   background: var(--panel);
@@ -692,7 +721,7 @@ textarea {
   min-width: 1.7rem;
   min-height: 2rem;
   padding: 0.25rem 0.35rem;
-  /* See .tab-button. These are 61 real buttons — one per input character — and
+  /* --control-border, as on every button here. These are 61 real buttons — one per input character — and
      with --border each dissolved into the panel behind it, so the strip read as
      a run of text rather than as something clickable. */
   border: 1px solid var(--control-border);
@@ -806,13 +835,6 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .tab-button {
-    flex: 1 1 auto;
-    text-align: center;
-    font-size: 0.88rem;
-    padding: 0.55rem 0.5rem;
-  }
-
   .comparison-table {
     min-width: 700px;
   }
@@ -822,14 +844,14 @@ textarea {
     padding: 0.6rem;
   }
 
-  .app-shell {
-    padding: 1rem 0.75rem;
+  .page-column {
+    padding: 0 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
-  .app-shell {
-    padding: 0.75rem 0.5rem;
+  .page-column {
+    padding: 0 0.5rem;
   }
 
   .panel,
@@ -941,22 +963,40 @@ textarea {
 /* The space marker on a flip cell, drawn here rather than held as text. */
 .flip-cell-space::before { content: "\2423"; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* The end of the page: Further reading, Related demos and the verse, on the
+   content column after <main>. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--panel-strong);
-  color: var(--ink);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent); text-decoration: underline; text-underline-offset: 0.12em; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--muted); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--muted); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
 .challenge-callout {

@@ -1686,25 +1686,27 @@ function render(): void {
   const toggleLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   const tabs: Array<{ id: TabId; label: string }> = [
-    { id: 'sm3', label: '1. SM3' },
-    { id: 'streebog', label: '2. Streebog' },
-    { id: 'kupyna', label: '3. Kupyna' },
-    { id: 'anchors', label: '4. Anchors' },
-    { id: 'break', label: '5. Break it' },
-    { id: 'decision', label: '6. Comparison' },
-    { id: 'standards', label: '7. Standards' },
+    { id: 'sm3', label: 'SM3' },
+    { id: 'streebog', label: 'Streebog' },
+    { id: 'kupyna', label: 'Kupyna' },
+    { id: 'anchors', label: 'Anchors' },
+    { id: 'break', label: 'Break it' },
+    { id: 'decision', label: 'Comparison' },
+    { id: 'standards', label: 'Standards' },
     { id: 'challenge', label: 'Challenge' }
   ];
 
-  const tabButtons = tabs.map((t) => {
+  // The exhibit strip: numbered 01 to 08, the Challenge last. The number is
+  // aria-hidden, so each tab is named by its title alone.
+  const tabButtons = tabs.map((t, i) => {
     const active = state.activeTab === t.id;
-    return `<button class="tab-button ${active ? 'active' : ''}"
+    return `<button class="tab-button exhibit-strip-item ${active ? 'active' : ''}"
       id="tab-${t.id}"
       role="tab"
       aria-selected="${active}"
       aria-controls="panel-${t.id}"
       tabindex="${active ? '0' : '-1'}"
-      data-tab-target="${t.id}">${t.label}</button>`;
+      data-tab-target="${t.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${t.label}</button>`;
   }).join('');
 
   const panels: Record<TabId, string> = {
@@ -1758,7 +1760,7 @@ function render(): void {
 
       <p class="section-lead small muted">Now compare how seven real standards do it. Each exhibit hashes the same bytes and shows the avalanche effect — a good hash turns a tiny input change into a totally different digest.</p>
 
-      <nav class="tabs" role="tablist" aria-label="Exhibit tabs">
+      <nav class="tabs exhibit-strip" role="tablist" aria-label="Exhibit tabs">
         ${tabButtons}
       </nav>
 
@@ -1842,6 +1844,10 @@ function wireEvents(): void {
     const tab = target.closest<HTMLButtonElement>('[data-tab-target]');
     if (tab?.dataset.tabTarget) {
       selectTab(tab.dataset.tabTarget as TabId);
+      // A click shows the panel and brings its top to rest just under the sticky
+      // top bar (scroll-margin-top on .tab-panel). The arrow keys do not scroll:
+      // they keep the focused tab in view.
+      document.getElementById(`panel-${tab.dataset.tabTarget}`)?.scrollIntoView?.({ block: 'start' });
       return;
     }
 
