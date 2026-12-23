@@ -1756,13 +1756,13 @@ function render(): void {
       </header>
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
-      ${renderIntroExhibit()}
-
-      <p class="section-lead small muted">Now compare how seven real standards do it. Each exhibit hashes the same bytes and shows the avalanche effect — a good hash turns a tiny input change into a totally different digest.</p>
-
       <nav class="tabs exhibit-strip" role="tablist" aria-label="Exhibit tabs">
         ${tabButtons}
       </nav>
+
+      ${renderIntroExhibit()}
+
+      <p class="section-lead small muted">Now compare how seven real standards do it. Each exhibit hashes the same bytes and shows the avalanche effect — a good hash turns a tiny input change into a totally different digest.</p>
 
       ${panelSections}
     </main>
