@@ -192,7 +192,7 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 
 - **171 unit tests**, 13 of them for the Challenge. They include the two SM3 examples of
   GB/T 32905-2016.
-- **13 tests for the Python kit**, which has its own separate Python version of the game and of SM3.
+- **20 tests for the Python kit**, which has its own separate Python version of the game and of SM3.
 - **35 browser tests**, 13 of them for the Challenge. They run real Python in the page, and the
   accessibility gate checks the Challenge tab after a finished run and after an error.
 - **40 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one

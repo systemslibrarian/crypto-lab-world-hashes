@@ -44,6 +44,10 @@ birthday expectation of 5,134 hashes. The birthday expectation is the average nu
 two different inputs have the same truncated digest. Then it prints your success rate with a 95%
 interval. Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 Theory says what to expect: a search that compares every new truncated digest with all earlier
 ones loses only 1 game in 151,006. A search that compares every new one with the first one only
 wins about 1 game in 839.
@@ -54,6 +58,7 @@ wins about 1 game in 839.
 - `solutions/`: one worked answer. Try it yourself first.
 - `oracle.py`: the game, its rules and its limits.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: SM3 written in plain Python, and small helper functions. You do not need to read it.
   When your Python's `hashlib` has SM3, the kit uses that instead, because it is faster.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
