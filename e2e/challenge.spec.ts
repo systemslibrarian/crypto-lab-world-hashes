@@ -9,7 +9,7 @@ const program = (path: string): string =>
 
 const LAB = {
   kind: 'Build',
-  level: 'Beginner',
+  level: 'Intermediate',
   kit: 'world-hashes-python-kit.zip',
   reading: '#further-reading',
   readingItems: 5,

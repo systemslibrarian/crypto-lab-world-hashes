@@ -84,7 +84,7 @@ export function mountWorldHashesChallenge(panel: HTMLElement): StudentWorkspace 
   return mountStudentWorkspace(panel, {
     exercises: [sm3Collision],
     kind: 'Build',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: `Find two different inputs whose SM3 digests start with the same ${TRUNCATED_BITS} bits, and compare the hashes you needed with the birthday expectation.`,

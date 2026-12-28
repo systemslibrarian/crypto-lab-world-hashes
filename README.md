@@ -50,7 +50,7 @@ All hash outputs are real — no simulation. Every digest is produced in your br
 ## Challenge: Find a Collision on Truncated SM3 in Python
 
 The [Challenge tab](https://systemslibrarian.github.io/crypto-lab-world-hashes/#challenge) lets
-students write and run Python in the page. It has one exercise, at beginner level. The links
+students write and run Python in the page. It has one exercise, at intermediate level. The links
 `#challenge`, `#student-adversary` and `#attack-challenge` open it, and the panel is built once,
 so a program in the editor stays there while you look at other tabs.
 
